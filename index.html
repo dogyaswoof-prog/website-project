@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For You ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #ffdde1, #ee9ca7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      background: rgba(255,255,255,0.9);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      z-index: 2;
+    }
+
+    input {
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      margin-top: 10px;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #ff6f91;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #mainContent {
+      display: none;
+      text-align: center;
+      color: white;
+      z-index: 2;
+    }
+
+    video {
+      width: 400px;
+      border-radius: 20px;
+      margin-top: 20px;
+    }
+
+    .flower {
+      position: absolute;
+      top: -60px;
+      width: 40px;
+      height: 40px;
+      background-size: contain;
+      background-repeat: no-repeat;
+      opacity: 0.9;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 1;
+      }
+      50% {
+        transform: translateY(50vh) translateX(30px) rotate(180deg);
+      }
+      100% {
+        transform: translateY(110vh) translateX(-30px) rotate(360deg);
+        opacity: 0.6;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div id="flowersContainer"></div>
+
+<div class="container" id="loginBox">
+  <h2>Enter the Password 💌</h2>
+  <p><b>Hint:</b> what do i call the place where we had our first kiss (btw add our space then what i call it) ❤️</p>
+  <input type="password" id="password">
+  <br>
+  <button onclick="checkPassword()">Unlock</button>
+  <p id="error" style="color:red;"></p>
+</div>
+
+<div id="mainContent">
+  <h1>Happy 2 Month Anniversary ❤️</h1>
+  <video controls autoplay>
+    <source src="your-video.mp4" type="video/mp4">
+  </video>
+</div>
+
+<script>
+  var flowerImages = [
+    "flower1.png",
+    "flower2.png",
+    "flower3.png"
+  ];
+
+  var flowerInterval = null;
+
+  function checkPassword() {
+    var correctPassword = "our spot"; // CHANGE THIS
+    var userInput = document.getElementById("password").value;
+
+    if (userInput === correctPassword) {
+      document.getElementById("loginBox").style.display = "none";
+      document.getElementById("mainContent").style.display = "block";
+
+      // START flowers ONLY after unlock
+      if (!flowerInterval) {
+        flowerInterval = setInterval(createFlower, 250);
+      }
+
+    } else {
+      document.getElementById("error").innerText = "Wrong password 😢";
+    }
+  }
+
+  function createFlower() {
+    var flower = document.createElement("div");
+    flower.classList.add("flower");
+
+    var img = flowerImages[Math.floor(Math.random() * flowerImages.length)];
+    flower.style.backgroundImage = "url('" + img + "')";
+
+    flower.style.left = Math.random() * 100 + "vw";
+    flower.style.animationDuration = (4 + Math.random() * 6) + "s";
+    flower.style.width = (30 + Math.random() * 40) + "px";
+    flower.style.height = flower.style.width;
+
+    document.getElementById("flowersContainer").appendChild(flower);
+
+    setTimeout(function () {
+      flower.remove();
+    }, 10000);
+  }
+</script>
+
+</body>
+</html>
